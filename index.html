@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Murkland Times</title>
+  <meta name="description" content="The Murkland Times — all the news fit to sink in the swamp.">
+  <link rel="icon" href="flag-flower.png">
+  <link rel="stylesheet" href="styles.css">
+  <script>
+    /* Apply saved theme before first paint to avoid a flash.
+       No saved choice => follow the OS via prefers-color-scheme. */
+    (function () {
+      try {
+        var t = localStorage.getItem("mt-theme");
+        if (t === "dark" || t === "light") {
+          document.documentElement.setAttribute("data-theme", t);
+        }
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <!-- Apple News-style top bar -->
+  <nav class="topbar">
+    <div class="topbar-inner">
+      <a class="news-mark" href="#/" aria-label="The Murkland Times — Today">
+        <span class="news-glyph">
+          <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h13v14H6a2 2 0 0 1-2-2z"/><path d="M17 8h2a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2"/><line x1="7.5" y1="9" x2="13" y2="9"/><line x1="7.5" y1="12.5" x2="13" y2="12.5"/><line x1="7.5" y1="16" x2="10.5" y2="16"/></svg>
+        </span>
+        <span class="news-word">Murkland&nbsp;News</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="#/" class="active">Today</a></li>
+        <li><a href="#/">Politics</a></li>
+        <li><a href="#/">Community</a></li>
+        <li><a href="#/">Business</a></li>
+        <li><a href="#/">Newsroom</a></li>
+      </ul>
+      <div class="topbar-right">
+        <button class="search-btn" aria-label="Search">
+          <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="20" y1="20" x2="16.7" y2="16.7"/></svg>
+        </button>
+        <button class="theme-toggle" id="themeToggle" aria-label="Toggle light or dark mode" title="Toggle light / dark">
+          <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z"/></svg>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <div id="app"><!-- rendered by app.js --></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
