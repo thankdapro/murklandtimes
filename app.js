@@ -4,12 +4,12 @@
    ============================================================ */
 
 const SECTIONS = {
-  breaking:  { name: "Breaking",              color: "#e0312b" },
-  politics:  { name: "Politics & Government", color: "#c0392b" },
-  community: { name: "Community",             color: "#1f9d57" },
-  business:  { name: "Business",              color: "#e08a2e" },
-  memoriam:  { name: "In Memoriam",           color: "#6b6f8c" },
-  newsroom:  { name: "From the Newsroom",     color: "#0a84ff" },
+  breaking:  { name: "Breaking",              color: "#0e7a42" },
+  politics:  { name: "Politics & Government", color: "#1f9d57" },
+  community: { name: "Community",             color: "#2aa765" },
+  business:  { name: "Business",              color: "#178a52" },
+  memoriam:  { name: "In Memoriam",           color: "#6b7a70" },
+  newsroom:  { name: "From the Newsroom",     color: "#149068" },
   notices:   { name: "Notices",               color: "#8a8a8e" },
 };
 
@@ -26,6 +26,8 @@ const ICONS = {
   chevron:  '<polyline points="6 9 12 15 18 9"/>',
   back:     '<line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/>',
   expand:   '<polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/>',
+  navleft:  '<polyline points="15 18 9 12 15 6"/>',
+  navright: '<polyline points="9 18 15 12 9 6"/>',
   check:    '<polyline points="20 6 9 17 4 12"/>',
   leaf:     '<path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.5 19 2c1 2 2 4.2 2 8 0 5.5-4.8 10-10 10z"/><path d="M2 21c0-3 1.9-5.4 5.1-6"/>',
   doc:      '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/>',
@@ -37,14 +39,299 @@ const icon = (name, cls = "") =>
 
 /* Sponsors — every paper carries a sponsors spot */
 const SPONSORS = [
-  { name: "CMDBLOCK",          tag: "Minecraft command blocks, simplified", url: "https://cmdblock.org", img: "cmdblock.png", mono: "C", color: "#1f9d57" },
+  { name: "CMDBLOCK",          tag: "Minecraft command blocks, simplified", url: "https://cmdblock.org", img: "assets/sponsors/cmdblock.png", mono: "C", color: "#1f9d57" },
   { name: "Shrek-Fil-A",       tag: "The swamp's finest chicken",           url: "https://discord.gg/X8SGkiUW", mono: "S", color: "#e08a2e" },
   { name: "The Daily Emerald", tag: "Sister paper of the Swamp",            mono: "D", color: "#0a84ff" },
+  { name: "Windows 3.14",      tag: "The next step forwads.",               url: "https://squidingtin.github.io/W314/", mono: "W", color: "#00a2ed" },
   { cta: true,                 tag: "2–4 iron ingots · bargaining welcome · DM Thankdapro" },
 ];
 
 /* Articles, newest first within the feed logic. */
 const ARTICLES = [
+  /* ===== Edition #12 — Thu, Jul 2 (redesigned front page) ===== */
+  {
+    id: "ed12-leak",
+    section: "breaking",
+    kick: "Exclusive · The Daily Emerald",
+    title: "Leak Rocks the Nations",
+    deck: "A leaked internal message reignites the fight over control of the nation Discords.",
+    date: "July 2, 2026",
+    iso: "2026-07-02",
+    edition: "Edition #12",
+    img: "assets/ed12-leak.jpg",
+    read: "2 min read",
+    body: [
+      "A leaked internal message from The Daily Emerald has reignited the fight over control of the nation Discords — first appearing to confirm the community's fears, then drawing a swift rebuttal from inside TDE's own event team.",
+      "Attributed to staffer Airborne Icehawk, it concedes the takeover \"might not even be necessary,\" yet admits it looks \"more and more\" likely — and casts the aim not as moderation, but the power to \"nudge and manipulate the geopolitics … for the purposes of content creation.\"",
+    ],
+  },
+  {
+    id: "ed12-fox",
+    section: "politics",
+    kick: "The Desert",
+    title: "Fox Breaks Away",
+    deck: "Citing the leak, Fox cuts the Desert Discord loose from the Daily Emerald project.",
+    date: "July 2, 2026",
+    iso: "2026-07-02",
+    edition: "Edition #12",
+    img: "assets/swamp-sunset.jpg",
+    read: "1 min read",
+    body: [
+      "Citing the leak, Fox cut the Desert Discord loose from the Daily Emerald project, honoring his resignation-day sovereignty warnings.",
+      "A \"protest server\" invite was reportedly deleted soon after.",
+    ],
+  },
+  {
+    id: "ed12-rebuttal",
+    section: "politics",
+    kick: "The Rebuttal",
+    title: "'Not Set in Stone'",
+    deck: "Queen Aby, on TDE's event team, says the line was never policy.",
+    date: "July 2, 2026",
+    iso: "2026-07-02",
+    edition: "Edition #12",
+    img: "assets/swamp-water.webp",
+    read: "1 min read",
+    body: [
+      "Queen Aby, on TDE's event team, says the line was never policy — an idea floated two days earlier, \"for content only.\"",
+      "Any takeover, she says, would be for moderation.",
+    ],
+  },
+  {
+    id: "ed12-grain",
+    section: "community",
+    kick: "The Messenger",
+    title: "A Grain of Salt",
+    deck: "A Swamp voice urges caution on Fox himself.",
+    date: "July 2, 2026",
+    iso: "2026-07-02",
+    edition: "Edition #12",
+    img: "assets/swamp-foggy.jpg",
+    read: "1 min read",
+    body: [
+      "A Swamp voice urged caution on Fox himself — friction between nations, unrest over the \"Ouroboros incident,\" staff purged from his server.",
+      "Weigh his claims carefully.",
+    ],
+  },
+
+  /* ===== Edition #11 — Tue, Jun 30 (masthead misprinted as "Edition #9. Page 2/3 — June 17") ===== */
+  {
+    id: "ed11-josbot",
+    section: "breaking",
+    title: "The JosBot Situation...",
+    deck: "A leaked departure, a “fake news” blunder, and flopping polls — The Daily Emerald faces a full-blown community crisis.",
+    date: "June 30, 2026",
+    iso: "2026-06-30",
+    edition: "Edition #11",
+    img: "assets/ed11-josbot.jpg",
+    read: "3 min read",
+    body: [
+      "A whirlwind of controversy has struck The Daily Emerald (TDE) following the sudden and leaked departure of JosBot, a key figure in the organization. The situation has quickly escalated from a minor rumor into a full-blown community crisis, leaving TDE leadership scrambling and the public questioning the future of the network.",
+      "The Leak and the \"Fake News\" Blunder — the drama began when TechmanJ27 managed to obtain an early leak regarding JosBot's exit before TDE had any intention of going public with the news. Upon hearing the rumors, Thankdapro initially dismissed the leak entirely, publicly labeling it as \"fake news.\" However, the denial quickly fell apart. A short while later, the rumor was officially confirmed to be true, rendering Thankdapro's accusations false. Thankdapro has since clarified that the information was originally uncovered and leaked by the Plains nation.",
+      "Community Backlash and the Flopping Polls — the sudden confirmation of JosBot leaving sparked massive conversations across the community, completely flooding the #general chat of the Swampers nation Discord server, and heavily impacting TDE's own server. Capitalizing on the chaos, TechmanJ27 and Thankdapro coordinated community polls across the different nation servers to gauge public opinion on the matter. The primary poll asked a blunt question: \"Did TDE flop because they lost Jos?\" Unsurprisingly, the overwhelming majority of voters answered Yes. (Screenshots of these exact poll results have already been archived and can be viewed publicly on the official website.)",
+      "Declining Hype for the TDE SMP — the fallout from JosBot's departure, combined with mounting frustration over ongoing server delays, has clearly taken a toll on community morale. A second poll hosted by TechmanJ27 — specifically in the Swampers nation Discord — asked players if they would still play the upcoming TDE SMP when it finally launches. The results show a massive shift toward apathy and fatigue, with the top three answers being: \"Somewhat excited\" (38 votes), \"I don't really care\" (18 votes), and \"Very!\" (17 votes).",
+      "With \"I don't really care\" beating out maximum excitement, TDE is facing a steep uphill battle to win back the confidence of its player base as community frustration reaches an all-time high.",
+    ],
+    links: [{ label: "View the archived poll results", url: "https://thankdapro.github.io/murklandtimes/" }],
+  },
+  {
+    id: "ed11-new-heads",
+    section: "politics",
+    title: "New Heads!",
+    deck: "The votes are in: Monarch announces the Swamp's new Parliament — and almost every department is hiring.",
+    date: "June 30, 2026",
+    iso: "2026-06-30",
+    edition: "Edition #11",
+    img: "assets/swamp-forest.webp",
+    read: "2 min read",
+    body: [
+      "The votes are in, and Monarch has officially announced the Swamp's new Parliament! The roster: Thankdapro (Logistics), Loading… (Military), AstralDiana (Intelligence), Delious_Dasher (Legal), BillNyeTheRussianSpy (Construction), Ryanman (Agriculture), LordKhalton (Redstone), A Quagmire to Work With (Infrastructure), and Laika (Potion Brewing).",
+      "Monarch is also reopening Royal Advisor (RA) and Mod applications in DMs.",
+      "Now Hiring! Almost every department has immediately opened applications for new staff. Redstone & Agriculture: LordKhalton needs automation tinkerers, while Ryanman is hiring manual and automatic farmers to secure the food supply. Logistics & Legal: Thankdapro is looking for 2 experienced team members, and Delious_Dasher is recruiting Judges, Lawyers, and Deputy Heads. Intelligence (IG): AstralDiana has opened slots for both External and Internal Security branches.",
+      "Check your local department channels to apply and do your part for the Swamp!",
+    ],
+  },
+
+  /* ===== Edition #10 — Tue, Jun 23 ===== */
+  {
+    id: "ed10-intel-debates",
+    section: "politics",
+    title: "Head of Intel Debates",
+    deck: "Princess announces the Head of Intelligence Debates — four candidates step up for the June 24 showdown.",
+    date: "June 23, 2026",
+    iso: "2026-06-23",
+    edition: "Edition #10",
+    img: "assets/ed10-debates.jpg",
+    read: "1 min read",
+    body: [
+      "Today, Princess (also known as Monarch) announced the Head of Intelligence Debates, scheduled for Wednesday, June 24, 2026, at 5:30 AM INR.",
+      "The candidates stepping up to debate are: AstralDiana, rowena95, clouddyyy and RebelLuke. Best of luck to all the candidates!",
+    ],
+  },
+  {
+    id: "ed10-hiring",
+    section: "newsroom",
+    title: "We're Hiring (Once Again)",
+    deck: "The Times is low on staff and looking for 2–3 volunteer writers to help cover the news.",
+    date: "June 23, 2026",
+    iso: "2026-06-23",
+    edition: "Edition #10",
+    img: "assets/swamp-forest.webp",
+    read: "1 min read",
+    body: [
+      "As The Murkland Times is low on staff, we are hiring once again! We are looking for 2–3 writers who are 14 or older with at least 1–2 months of experience.",
+      "Please note that these are volunteer positions, so there will be no paychecks at the moment. If you want to help us cover the news, we'd love to have you on board!",
+    ],
+  },
+  {
+    id: "ed10-discord-release",
+    section: "newsroom",
+    title: "The Murklands Discord Release!",
+    deck: "The official Murkland Times Discord is live — but you'll need to DM Thankdapro for an invite.",
+    date: "June 23, 2026",
+    iso: "2026-06-23",
+    edition: "Edition #10",
+    img: "assets/swamp-water.webp",
+    read: "1 min read",
+    body: [
+      "A few days ago, with the help of Awesomebee11, the official Murkland Times Discord server was made! However, because an advertising rule was accidentally broken, the invite link message was deleted from the main channel.",
+      "Instead of using a public link, you now just need to DM Thankdapro to get an invite and join the community. This extra step helps us stay compliant with the current server regulations. Anyways, have a great day!",
+    ],
+  },
+  {
+    id: "ed10-murkmac",
+    section: "business",
+    title: "The MurkMac",
+    deck: "Thankdapro teases a custom OS for the swamp — pending government permission, and going international soon.",
+    date: "June 23, 2026",
+    iso: "2026-06-23",
+    edition: "Edition #10",
+    img: "assets/swamp-sunset.jpg",
+    read: "1 min read",
+    body: [
+      "In the past week, Thankdapro teased a custom OS for the swamp (swamp-only for now, but going international soon). It is planned to release in a week or so, but they first need government permission and approval to ensure it follows all rules and doesn't complicate things for administration.",
+      "The OS will soon become an app and a web browser experience. It was inspired by W314 — so go check them out!",
+    ],
+    links: [{ label: "Check out W314", url: "https://squidingtin.github.io/W314/" }],
+  },
+
+  /* ===== Edition #9 — Wed, Jun 17 (Triple Edition) ===== */
+  {
+    id: "ed9-marketplace",
+    section: "community",
+    title: "Marketplace Rumored to Drop in 3 Days",
+    deck: "The community hub by Porky's statue may open sooner than anyone expected — with just three vendor spots.",
+    date: "June 17, 2026",
+    iso: "2026-06-17",
+    edition: "Edition #9",
+    img: "assets/ed9-marketplace.jpg",
+    read: "2 min read",
+    body: [
+      "Word on the street is that the highly anticipated new marketplace near Porky's statue is rumored to release in just three days. This brand-new area is shaping up to be the ultimate community hub, and the grand opening might be happening much sooner than anyone expected.",
+      "If you're planning to visit, you're in luck — admission is completely free for everyone. However, if you're looking to secure a permanent place for your business, it will cost a one-time fee of 3 iron ingots (on the DE Server) to become a vendor forever.",
+      "You'll need to act fast if you want to sell your goods, because space is extremely limited — there are only 3 vendor spots available in total. Keep your eyes peeled for the official launch.",
+    ],
+  },
+  {
+    id: "ed9-website",
+    section: "newsroom",
+    title: "The Murkland Times Website Is Live",
+    deck: "Thankdapro opens the floor: the new site is up, and the team wants your feedback.",
+    date: "June 17, 2026",
+    iso: "2026-06-17",
+    edition: "Edition #9",
+    img: "assets/swamp-water.webp",
+    read: "1 min read",
+    body: [
+      "Yesterday, Thankdapro officially announced the launch of the brand-new Murkland Times website. While the site is still under active development and getting its finishing touches, the team is officially opening up the floor to the community.",
+      "We are incredibly eager to hear your thoughts — please feel free to drop any comments, feedback, or creative suggestions you have to help make it the best it can be.",
+    ],
+    links: [{ label: "Visit the new website", url: "https://thankdapro.github.io/swampers/" }],
+  },
+  {
+    id: "ed9-newspapers-shutdown",
+    section: "newsroom",
+    title: "Newspapers Shut Down",
+    deck: "The Mesa Times and The International have closed — leaving the Murkland Times the last paper standing.",
+    date: "June 17, 2026",
+    iso: "2026-06-17",
+    edition: "Edition #9",
+    img: "assets/swamp-foggy.jpg",
+    read: "1 min read",
+    body: [
+      "As of yesterday, The Mesa Times and The International have sadly shut down, as announced by TechmanJ27. While the reason remains unknown, we hope they come back one day.",
+      "It's sad being the last active paper left in the swamp — it feels incredibly quiet around here now without our fellow journalists sharing the daily scoop.",
+      "We will continue to keep the printing presses running for everyone, but it won't be the same without them.",
+    ],
+  },
+  {
+    id: "ed9-aby-ras",
+    section: "politics",
+    title: "Aby Is Looking for Royal Advisors",
+    deck: "The newly elected queen — and former Times employee — wants two fresh advisors. Deadline June 18.",
+    date: "June 17, 2026",
+    iso: "2026-06-17",
+    edition: "Edition #9",
+    img: "assets/swamp-forest.webp",
+    read: "1 min read",
+    body: [
+      "On June 6th at 5:29 PM GMT, our newly elected queen, Aby — who happens to be a proud former Murkland Times employee — announced that she is officially looking to expand her council.",
+      "She confirmed that current RAs Eric and Princess will keep their roles during her reign, but she wants to add two brand-new advisors to bring fresh perspectives to the team. Keep in mind that RAs cannot apply for any Head Positions, though a fifth spot might open up later.",
+      "If you want to join the ranks and work with the Queen and staff, just DM her explaining exactly why she should pick you — before the deadline on June 18th at 6:00 PM GMT.",
+    ],
+  },
+  {
+    id: "ed9-games",
+    section: "newsroom",
+    title: "The Murkland Times Games?",
+    deck: "Thankdapro floats daily puzzles — Connections, Wordle, or a classic crossword — for the new site.",
+    date: "June 17, 2026",
+    iso: "2026-06-17",
+    edition: "Edition #9",
+    img: "assets/swamp-sunset.jpg",
+    read: "1 min read",
+    body: [
+      "Following the announcement of the official Murkland Times website, Thankdapro is already thinking up big ideas to make it interactive. He has proposed adding popular daily mini-games like Connections, Wordle, or other puzzles to the platform.",
+      "Since these beloved games were originally created by the real-world New York Times, full credit goes to them for the inspiration. The games might eventually be fully hosted right on the website for everyone to play online.",
+      "If they end up featured in the print edition instead, it would likely be a classic format like a daily crossword. We're excited to see how this develops — be sure to leave your suggestions.",
+    ],
+  },
+  {
+    id: "ed9-poll-longer",
+    section: "newsroom",
+    title: "Poll: Should We Do Longer Papers?",
+    deck: "Our first triple-page edition — tell us whether you want more of them.",
+    date: "June 17, 2026",
+    iso: "2026-06-17",
+    edition: "Edition #9",
+    img: "assets/swamp-scroll.png",
+    read: "1 min read",
+    body: [
+      "Because this is officially the first triple-paged newspaper we have published, the team is highly curious to know your thoughts on our format.",
+      "We're wondering whether you truly enjoy diving into these longer, more detailed editions, or if you prefer the short ones for a quick summary of the week.",
+      "React with the frog if we should regularly do longer papers, the cross if you prefer short papers, or the thumbs-up if you'd rather we just drop the occasional double-page paper whenever big news breaks.",
+    ],
+  },
+  {
+    id: "ed9-aby-drama",
+    section: "politics",
+    title: "Aby Addresses Server Drama",
+    deck: "Queen Aby lays down new expectations after arguments erupt — and reprimands two officials. (Details may be incomplete.)",
+    date: "June 17, 2026",
+    iso: "2026-06-17",
+    edition: "Edition #9",
+    img: "assets/propaganda.png",
+    read: "3 min read",
+    body: [
+      "Following the intense arguments that broke out in chat earlier today, Queen Aby issued an official statement from work to address the situation, restore order, and lay down new expectations for the swamp.",
+      "First and foremost, the Queen addressed the friction surrounding server lead Squid. While acknowledging the community's frustration and the poor approach taken with recent announcements, Her Majesty made it clear that out-of-game hostility will not be tolerated. She firmly condemned extreme behaviors like death threats and doxxing over what is ultimately a sandbox video game.",
+      "Turning to the drama in the channels, Queen Aby publicly called out Fox (Desert President) and Jupiter for disrupting the peace, labeling their behavior unacceptable for national representatives and expressing disappointment that her first major interaction with them had to be a public reprimand.",
+      "Moving forward, she established key boundaries: while Squid remains the server owner and an Admin, Aby is the official leader of the nation and will form parliament over the weekend; citizens should contact Royal Advisors first rather than pinging Official Staff; and the investigation is ongoing.",
+      "\"I will not have the safe haven of the swampers disrupted because of actions an individual has done,\" Queen Aby stated, reminding the community to watch, report misconduct immediately, and stay safe.",
+    ],
+    quote: "I will not have the safe haven of the swampers disrupted because of actions an individual has done.",
+  },
+
   /* ===== Edition #8 — Fri, Jun 14 (Exclusive / Shrek-Fil-A collab) ===== */
   {
     id: "porkys-funeral",
@@ -55,7 +342,7 @@ const ARTICLES = [
     date: "June 14, 2026",
     iso: "2026-06-14",
     edition: "Edition #8 · Exclusive Paper",
-    img: "ed8-funeral.jpg",
+    img: "assets/ed8-funeral.jpg",
     read: "3 min read",
     lead: true,
     body: [
@@ -75,7 +362,7 @@ const ARTICLES = [
     date: "June 14, 2026",
     iso: "2026-06-14",
     edition: "Edition #8 · Exclusive Paper",
-    img: "shreken-burger.jpg",
+    img: "assets/shreken-burger.jpg",
     read: "2 min read",
     body: [
       "As of yesterday, The Murkland Times has officially teamed up with the legendary Shrek-Fil-A.",
@@ -92,7 +379,7 @@ const ARTICLES = [
     date: "June 14, 2026",
     iso: "2026-06-14",
     edition: "Edition #8",
-    img: "swamp-scroll.png",
+    img: "assets/swamp-scroll.png",
     read: "2 min read",
     body: [
       "Thankdapro is feeling very ambitious today and has decided to build a marketplace near Porky's statue — both to honor him and to give the community a place to meet.",
@@ -111,7 +398,7 @@ const ARTICLES = [
     date: "June 12, 2026",
     iso: "2026-06-12",
     edition: "Edition #7",
-    img: "ed7-porky.jpg",
+    img: "assets/ed7-porky.jpg",
     read: "2 min read",
     lead: true,
     body: [
@@ -130,7 +417,7 @@ const ARTICLES = [
     date: "June 12, 2026",
     iso: "2026-06-12",
     edition: "Edition #7",
-    img: "swamp-forest.webp",
+    img: "assets/swamp-forest.webp",
     read: "1 min read",
     body: [
       "Our beloved reporter Aby has officially departed from The Murkland Times team. She leaves for a major career milestone, stating exactly: \"i cannot be monarch or parliament while being part of an organisation.\"",
@@ -147,7 +434,7 @@ const ARTICLES = [
     date: "June 12, 2026",
     iso: "2026-06-12",
     edition: "Edition #7",
-    img: "swamp-foggy.jpg",
+    img: "assets/swamp-foggy.jpg",
     read: "1 min read",
     body: [
       "Our CEO is sad — likely mourning Porky, processing Aby's departure, and facing a continued lack of website suggestions.",
@@ -166,7 +453,7 @@ const ARTICLES = [
     date: "June 7, 2026",
     iso: "2026-06-07",
     edition: "Edition #6",
-    img: "ed6-griefing.jpg",
+    img: "assets/ed6-griefing.jpg",
     read: "2 min read",
     lead: true,
     body: [
@@ -185,7 +472,7 @@ const ARTICLES = [
     date: "June 7, 2026",
     iso: "2026-06-07",
     edition: "Edition #6",
-    img: "flag-flower.png",
+    img: "assets/flag-flower.png",
     read: "1 min read",
     body: [
       "The president has officially designed a new flag for the nation, heavily inspired by The Goose Lord's winning election design — for which he had gotten permission.",
@@ -201,7 +488,7 @@ const ARTICLES = [
     date: "June 7, 2026",
     iso: "2026-06-07",
     edition: "Edition #6",
-    img: "swamp-forest.webp",
+    img: "assets/swamp-forest.webp",
     read: "1 min read",
     body: [
       "Yeah, our CEO is mad — most probably because no one is putting in website suggestions. :(",
@@ -219,7 +506,7 @@ const ARTICLES = [
     date: "June 1, 2026",
     iso: "2026-06-01",
     edition: "Edition #5",
-    img: "ed5-ravens.jpg",
+    img: "assets/ed5-ravens.jpg",
     read: "2 min read",
     lead: true,
     body: [
@@ -236,7 +523,7 @@ const ARTICLES = [
     date: "June 1, 2026",
     iso: "2026-06-01",
     edition: "Edition #5",
-    img: "swamp-forest.webp",
+    img: "assets/swamp-forest.webp",
     read: "1 min read",
     body: [
       "A joke nickname by GhostTheEnby — claiming to be Eric and Aby's son — sparked a community meme yesterday.",
@@ -253,7 +540,7 @@ const ARTICLES = [
     date: "June 1, 2026",
     iso: "2026-06-01",
     edition: "Edition #5",
-    img: "swamp-water.webp",
+    img: "assets/swamp-water.webp",
     read: "1 min read",
     body: [
       "The running family-tree joke has now made its way to the official Swampers website's sidebar.",
@@ -271,7 +558,7 @@ const ARTICLES = [
     date: "May 22, 2026",
     iso: "2026-05-22T18",
     edition: "Edition #4",
-    img: "ed4-ceo.jpg",
+    img: "assets/ed4-ceo.jpg",
     read: "1 min read",
     body: [
       "Quick message from the CEO of The Murkland Times here. Sorry for not posting in a bit — and I'm sorry to anyone who read our updates daily.",
@@ -288,7 +575,7 @@ const ARTICLES = [
     date: "May 22, 2026",
     iso: "2026-05-22T17",
     edition: "Edition #4",
-    img: "swamp-water.webp",
+    img: "assets/swamp-water.webp",
     read: "1 min read",
     body: [
       "The Swamp officially went digital yesterday. At 3:58 PM PST, Acting President UI for Squid announced the launch of a new community website developed by CEO Thankdapro.",
@@ -305,7 +592,7 @@ const ARTICLES = [
     date: "May 22, 2026",
     iso: "2026-05-22T16",
     edition: "Edition #4",
-    img: "swamp-forest.webp",
+    img: "assets/swamp-forest.webp",
     read: "1 min read",
     body: [
       "The Murkland Times is switching from a daily to a weekly schedule. Our lead reporter, Aby, has taken a cabinet position, and the rest of our staff must balance the paper with real-life commitments.",
@@ -323,7 +610,7 @@ const ARTICLES = [
     date: "May 22, 2026",
     iso: "2026-05-22T15",
     edition: "Edition #3",
-    img: "propaganda.png",
+    img: "assets/propaganda.png",
     read: "4 min read",
     lead: true,
     body: [
@@ -344,7 +631,7 @@ const ARTICLES = [
     date: "May 22, 2026",
     iso: "2026-05-22T14",
     edition: "Edition #3",
-    img: "flag.png",
+    img: "assets/flag.png",
     read: "3 min read",
     body: [
       "The search for a national symbol reached a major milestone today as the official flag poll opened at 3:22 PM CST. The initiative, originally sparked by user DoubleJ1123 on May 13th, aims to establish an official banner for government buildings, military branches, and general use across the nation.",
@@ -366,7 +653,7 @@ const ARTICLES = [
     date: "May 22, 2026",
     iso: "2026-05-22T13",
     edition: "Edition #2",
-    img: "ed2-cabinet.jpg",
+    img: "assets/ed2-cabinet.jpg",
     read: "1 min read",
     lead: true,
     body: [
@@ -384,7 +671,7 @@ const ARTICLES = [
     date: "May 22, 2026",
     iso: "2026-05-22T12",
     edition: "Edition #2",
-    img: "swamp-water.webp",
+    img: "assets/swamp-water.webp",
     read: "1 min read",
     body: [
       "As of yesterday, a user by the name of \"Bdawg\" asked our president, UI for Squid, for the custom role of \"The Dope Ass Wizard.\"",
@@ -401,7 +688,7 @@ const ARTICLES = [
     date: "May 22, 2026",
     iso: "2026-05-22T11",
     edition: "Edition #3",
-    img: "swamp-sunset.jpg",
+    img: "assets/swamp-sunset.jpg",
     read: "1 min read",
     body: [
       "Shrek-Fil-A — In need of employees. No experience required. Paycheck is infinite food.",
@@ -418,7 +705,7 @@ const ARTICLES = [
     date: "May 22, 2026",
     iso: "2026-05-22T10",
     edition: "Edition #3",
-    img: "ed3-spawncity.jpg",
+    img: "assets/ed3-spawncity.jpg",
     read: "1 min read",
     body: [
       "The Daily Emerald's CEO released photos of New Spawn City yesterday. This close-up reveal gives residents their first look at the future capital, sparking massive excitement across the community as the server opening nears.",
@@ -436,7 +723,7 @@ const ARTICLES = [
     date: "May 21, 2026",
     iso: "2026-05-21T12",
     edition: "Edition #1",
-    img: "ed1-discord.jpg",
+    img: "assets/ed1-discord.jpg",
     read: "1 min read",
     lead: true,
     body: [
@@ -453,7 +740,7 @@ const ARTICLES = [
     date: "May 21, 2026",
     iso: "2026-05-21T11",
     edition: "Edition #1",
-    img: "swamp-water.webp",
+    img: "assets/swamp-water.webp",
     read: "1 min read",
     body: [
       "With Shrek-Fil-A currently dominating every channel, the community is buzzing with speculation.",
@@ -470,7 +757,7 @@ const ARTICLES = [
     date: "May 21, 2026",
     iso: "2026-05-21T10",
     edition: "Edition #1",
-    img: "swamp-forest.webp",
+    img: "assets/swamp-forest.webp",
     read: "1 min read",
     body: [
       "Join the team. The Murkland Times officially launched today, and we are hiring to expand our coverage.",
@@ -481,6 +768,54 @@ const ARTICLES = [
 
   /* ===== Notices / mini-articles ===== */
   {
+    id: "notice-one-month",
+    section: "notices",
+    title: "1 Month of The Times!",
+    deck: "Our one-month anniversary — thank you all for supporting us.",
+    author: "The Murkland Times Staff",
+    date: "June 21, 2026",
+    iso: "2026-06-21",
+    edition: "Mini Article",
+    img: "assets/swamp-sunset.jpg",
+    read: "1 min read",
+    body: [
+      "It's officially the Murkland Times' 1 month anniversary!",
+      "Anyways, thank you all for supporting us, and Happy Father's Day to everyone celebrating!",
+    ],
+  },
+  {
+    id: "notice-discord-here",
+    section: "notices",
+    title: "It's Here: The Murkland Times Discord",
+    deck: "The paper's own server is live — join today.",
+    author: "The Murkland Times Staff",
+    date: "June 19, 2026",
+    iso: "2026-06-19",
+    edition: "Mini Article",
+    img: "assets/swamp-water.webp",
+    read: "1 min read",
+    body: [
+      "ITS HERE!!! The Murkland Times Discord is here! Join today.",
+    ],
+    links: [{ label: "Join the Murkland Times Discord", url: "https://discord.gg/RsQS6mdNMJ" }],
+  },
+  {
+    id: "notice-short-break",
+    section: "notices",
+    title: "Special Announcement: A Short Break",
+    deck: "Because burnout exists. Suggestions for the website are welcome in the meantime.",
+    author: "Thankdapro",
+    date: "June 17, 2026",
+    iso: "2026-06-17T20",
+    edition: "Mini Article",
+    img: "assets/swamp-foggy.jpg",
+    read: "1 min read",
+    body: [
+      "We're taking a short break, cuz burnout exists.",
+      "While we take the break please give suggestions to the website. — TT",
+    ],
+  },
+  {
     id: "notice-funeral-details",
     section: "notices",
     title: "Notice: Details for Porky's Funeral",
@@ -489,7 +824,7 @@ const ARTICLES = [
     date: "June 13, 2026",
     iso: "2026-06-13",
     edition: "Mini Article",
-    img: "swamp-foggy.jpg",
+    img: "assets/swamp-foggy.jpg",
     read: "1 min read",
     body: [
       "As announced yesterday, Porky the pig has died. I'll be hosting a funeral for him on June 14th at 12pm GMT, and the location will be right near spawn.",
@@ -506,7 +841,7 @@ const ARTICLES = [
     date: "May 23, 2026",
     iso: "2026-05-23",
     edition: "Mini Article",
-    img: "swamp-water.webp",
+    img: "assets/swamp-water.webp",
     read: "1 min read",
     body: [
       "Vote 🐸 if we should post the paper every 2–3 days, or ❌ for it to stay the same.",
@@ -522,7 +857,7 @@ const ARTICLES = [
     date: "May 22, 2026",
     iso: "2026-05-22T09",
     edition: "Mini Article",
-    img: "swamp-forest.webp",
+    img: "assets/swamp-forest.webp",
     read: "1 min read",
     body: [
       "Please DM Thankdapro if you are hiring people, so he can add it to the Job Board.",
@@ -537,21 +872,32 @@ const ARTICLES = [
    that came with the paper; `cover` = card image when there's no png.
    ============================================================ */
 const PAPERS = [
-  { id: "ed8",  label: "Edition #8", tag: "Exclusive", date: "June 14, 2026", png: "ed8.png",
+  /* Edition #11 (Jul 2) is a 2-page paper: page 1 = the redesigned "Leak Rocks the
+     Nations" front (Frame 17); page 2 = the JosBot/New Heads page (Frame 16.5), which
+     was drafted earlier but always intended to run WITH this July 2 edition. */
+  { id: "ed12", label: "Edition #11", tag: "Redesign", date: "July 2, 2026", png: "assets/papers/ed12.png",
+    pages: ["assets/papers/ed12.png", "assets/papers/ed12-p2.png"],
+    stories: ["ed12-leak", "ed12-fox", "ed12-rebuttal", "ed12-grain", "ed11-josbot", "ed11-new-heads"] },
+  { id: "ed10", label: "Edition #10", date: "June 23, 2026", png: "assets/papers/ed10.png",
+    stories: ["ed10-intel-debates", "ed10-hiring", "ed10-discord-release", "ed10-murkmac"] },
+  { id: "ed9",  label: "Edition #9", tag: "Triple Edition", date: "June 17, 2026", png: "assets/papers/ed9-1.png",
+    pages: ["assets/papers/ed9-1.png", "assets/papers/ed9-2.png", "assets/papers/ed9-3.png"],
+    stories: ["ed9-marketplace", "ed9-website", "ed9-newspapers-shutdown", "ed9-aby-ras", "ed9-games", "ed9-poll-longer", "ed9-aby-drama"] },
+  { id: "ed8",  label: "Edition #8", tag: "Exclusive", date: "June 14, 2026", png: "assets/papers/ed8.png",
     stories: ["porkys-funeral", "statue-marketplace", "shrek-fil-a-collab"] },
-  { id: "ed7",  label: "Edition #7", date: "June 12, 2026", png: "ed7.png",
+  { id: "ed7",  label: "Edition #7", date: "June 12, 2026", png: "assets/papers/ed7.png",
     stories: ["porky-death", "aby-leaves", "thankdapro-sad"] },
-  { id: "ed6",  label: "Edition #6", date: "June 7, 2026", png: "ed6.png",
+  { id: "ed6",  label: "Edition #6", date: "June 7, 2026", png: "assets/papers/ed6.png",
     stories: ["terrorist-griefing", "flag-release", "thankdapro-mad"] },
-  { id: "ed5",  label: "Edition #5", date: "June 1, 2026", png: "ed5.png",
+  { id: "ed5",  label: "Edition #5", date: "June 1, 2026", png: "assets/papers/ed5.png",
     stories: ["plains-threat", "family-tree", "new-meme"] },
-  { id: "ed4",  label: "Edition #4", date: "May 22, 2026", png: "ed4.png",
+  { id: "ed4",  label: "Edition #4", date: "May 22, 2026", png: "assets/papers/ed4.png",
     stories: ["ceo-message", "official-website", "switching-weekly"] },
-  { id: "ed3",  label: "Edition #3", date: "May 22, 2026", png: "ed3.png",
+  { id: "ed3",  label: "Edition #3", date: "May 22, 2026", png: "assets/papers/ed3.png",
     stories: ["president-interview", "flag-poll", "job-board", "new-spawn-city"] },
-  { id: "ed2",  label: "Edition #2", date: "May 22, 2026", png: "ed2.png",
+  { id: "ed2",  label: "Edition #2", date: "May 22, 2026", png: "assets/papers/ed2.png",
     stories: ["cabinet-eric", "dope-wizard"] },
-  { id: "ed1",  label: "Edition #1", tag: "Premiere", date: "May 21, 2026", png: "ed1.png",
+  { id: "ed1",  label: "Edition #1", tag: "Premiere", date: "May 21, 2026", png: "assets/papers/ed1.png",
     stories: ["discord-invasion", "shrek-fil-a-rise", "were-hiring"] },
 ];
 const paperById = id => PAPERS.find(p => p.id === id);
@@ -658,7 +1004,7 @@ function renderFeed() {
   ${channelHeader()}
 
   <main class="feed">
-    <div class="today-label"><span>LATEST PAPERS</span><time>Monday, June 15</time></div>
+    <div class="today-label"><span>LATEST PAPERS</span><time>Tuesday, June 30</time></div>
 
     <section class="papers-grid lead-papers">
       ${newest.map(p => paperCard(p, true)).join("")}
@@ -684,7 +1030,7 @@ function breakingTicker() {
   const half = one + one;   // widen one loop-half so the marquee fills the bar
   return `
   <div class="ticker" aria-label="Latest papers ticker">
-    <span class="ticker-label"><span class="dot"></span>BREAKING</span>
+    <span class="ticker-label"><span class="dot"></span>LATEST</span>
     <div class="ticker-viewport">
       <div class="ticker-track">${half}${half}</div>
     </div>
@@ -694,12 +1040,13 @@ function breakingTicker() {
 function channelHeader() {
   return `
   <header class="channel">
-    <div class="aurora" aria-hidden="true"></div>
     <div class="channel-inner">
-      <div class="logo-badge"><img src="flag-flower.png" alt=""></div>
-      <p class="channel-eyebrow">CHANNEL · THE SWAMP</p>
+      <div class="dateline">
+        <span>The Swamp · Est. 2026</span>
+        <span>Price · 3 Iron Ingots</span>
+      </div>
       <h1 class="masthead">The Murkland Times</h1>
-      <p class="tagline">All the news fit to sink in the swamp.</p>
+      <p class="tagline">The Murkiest News Company in the world™</p>
     </div>
   </header>`;
 }
@@ -744,8 +1091,8 @@ function storyBlock(a, isTop) {
     </figure>` : "";
 
   return `
-  <section class="story-block reveal">
-    <span class="kicker" style="color:${s.color}">${s.name.toUpperCase()}</span>
+  <section class="story-block reveal${isTop ? " lead" : ""}">
+    <span class="kicker" style="color:${s.color}">${(a.kick || s.name).toUpperCase()}</span>
     <h2 class="story-title">${a.title}</h2>
     <p class="story-deck">${a.deck}</p>
     ${fig}
@@ -789,14 +1136,19 @@ function renderPaper(id) {
   if (!p) { location.hash = "#/"; return; }
 
   const stories = p.stories.map(byId).filter(Boolean);
-  const dlName = `The-Murkland-Times-${p.id}.png`;
-  const body = stories.map((a, i) => storyBlock(a, i === 0)).join(`<hr class="story-sep">`);
+  const body = stories.map((a, i) => storyBlock(a, i === 0)).join(
+    `<div class="story-sep"><i></i><i></i><i></i></div>`
+  );
 
-  // "View original page" opens the front-page scan in the lightbox (download + X).
-  const original = p.png ? `
-    <div class="paper-actions">
-      <button class="paper-act" data-lightbox="${p.png}" data-dl="${dlName}">${icon("expand")}<span>View original page</span></button>
-    </div>` : "";
+  // "View original" opens a navigable gallery of the scanned page(s) in the lightbox.
+  const pages = p.pages || (p.png ? [p.png] : []);
+  const original = pages.length ? `
+    <button class="paper-act" data-pages="${pages.join("|")}" data-dl="The-Murkland-Times-${p.id}">
+      ${icon("expand")}<span>${pages.length > 1 ? `View original (${pages.length} pages)` : "View original page"}</span>
+    </button>` : "";
+
+  const count = stories.length + (stories.length === 1 ? " story" : " stories");
+  const meta = [p.date, count].concat(pages.length > 1 ? [pages.length + " pages"] : []).join(" · ");
 
   app.innerHTML = `
   <div class="reader-bar">
@@ -804,9 +1156,12 @@ function renderPaper(id) {
   </div>
 
   <article class="reader paper-report">
-    <p class="art-kicker">${p.label.toUpperCase()}${p.tag ? " · " + p.tag.toUpperCase() : ""} · ${p.date.toUpperCase()}</p>
-    <h1 class="art-title">The Murkland Times</h1>
-    ${original}
+    <header class="report-head">
+      <p class="art-kicker">${p.label.toUpperCase()}${p.tag ? " · " + p.tag.toUpperCase() : ""}</p>
+      <h1 class="report-mast">The Murkland Times</h1>
+      <p class="report-meta">${meta}</p>
+      ${original}
+    </header>
     ${body}
     ${sponsorsBlock()}
     <p class="art-end">The Murkland Times · ${p.label}</p>
@@ -815,9 +1170,14 @@ function renderPaper(id) {
   ${siteFooter()}`;
 }
 
-/* ===== Photo / page lightbox ("that thing": view big, download, X out) ===== */
-function openLightbox(src, dlName) {
+/* ===== Photo / page lightbox — a navigable gallery (view, page, download, X) ===== */
+let _lb = null;   // { srcs:[], i, base }
+function openLightbox(srcs, i, base) {
+  if (typeof srcs === "string") srcs = [srcs];
+  if (!srcs || !srcs.length) return;
   closeLightbox();
+  _lb = { srcs, i: i || 0, base: base || "image" };
+  const multi = srcs.length > 1;
   const ov = document.createElement("div");
   ov.className = "lightbox";
   ov.setAttribute("role", "dialog");
@@ -826,17 +1186,43 @@ function openLightbox(src, dlName) {
     <div class="lightbox-scrim" data-lbclose></div>
     <div class="lightbox-inner">
       <div class="lightbox-bar">
-        <a class="pv-btn pv-download" href="${src}" download="${dlName || "image.png"}">${icon("download")}<span>Download</span></a>
+        ${multi ? `<span class="lb-count"></span>` : ""}
+        <a class="pv-btn pv-download lb-dl" href="#" download>${icon("download")}<span>Download</span></a>
         <button class="pv-btn pv-x" data-lbclose aria-label="Close">${icon("close")}</button>
       </div>
-      <img class="lightbox-img" src="${src}" alt="">
+      <div class="lightbox-stage">
+        ${multi ? `<button class="lb-nav lb-prev" data-lbnav="-1" aria-label="Previous page">${icon("navleft")}</button>` : ""}
+        <img class="lightbox-img" src="" alt="">
+        ${multi ? `<button class="lb-nav lb-next" data-lbnav="1" aria-label="Next page">${icon("navright")}</button>` : ""}
+      </div>
     </div>`;
   document.body.appendChild(ov);
   document.documentElement.classList.add("modal-open");
+  lbShow();
+}
+function lbShow() {
+  const ov = document.querySelector(".lightbox");
+  if (!_lb || !ov) return;
+  const { srcs, i, base } = _lb;
+  ov.querySelector(".lightbox-img").src = srcs[i];
+  const dl = ov.querySelector(".lb-dl");
+  dl.setAttribute("href", srcs[i]);
+  dl.setAttribute("download", srcs.length > 1 ? `${base}-p${i + 1}.png` : base);
+  const count = ov.querySelector(".lb-count");
+  if (count) count.textContent = `${i + 1} / ${srcs.length}`;
+  const prev = ov.querySelector(".lb-prev"), next = ov.querySelector(".lb-next");
+  if (prev) prev.disabled = i === 0;
+  if (next) next.disabled = i === srcs.length - 1;
+}
+function lbNav(delta) {
+  if (!_lb) return;
+  _lb.i = Math.max(0, Math.min(_lb.srcs.length - 1, _lb.i + delta));
+  lbShow();
 }
 function closeLightbox() {
   const ov = document.querySelector(".lightbox");
   if (ov) ov.remove();
+  _lb = null;
   document.documentElement.classList.remove("modal-open");
 }
 
@@ -874,14 +1260,21 @@ document.addEventListener("click", e => {
   if (open) panel.querySelectorAll(".reveal").forEach(el => el.classList.add("in"));
 });
 
-// Photo / page lightbox: open on [data-lightbox], close on scrim/X/Esc
+// Photo / page lightbox: open galleries / single photos, navigate, close
 document.addEventListener("click", e => {
-  const open = e.target.closest("[data-lightbox]");
-  if (open) { e.preventDefault(); openLightbox(open.getAttribute("data-lightbox"), open.getAttribute("data-dl")); return; }
+  const gal = e.target.closest("[data-pages]");
+  if (gal) { e.preventDefault(); openLightbox(gal.getAttribute("data-pages").split("|"), 0, gal.getAttribute("data-dl")); return; }
+  const one = e.target.closest("[data-lightbox]");
+  if (one) { e.preventDefault(); openLightbox([one.getAttribute("data-lightbox")], 0, one.getAttribute("data-dl")); return; }
+  const nav = e.target.closest("[data-lbnav]");
+  if (nav) { lbNav(parseInt(nav.getAttribute("data-lbnav"), 10)); return; }
   if (e.target.closest("[data-lbclose]")) closeLightbox();
 });
 document.addEventListener("keydown", e => {
+  if (!document.querySelector(".lightbox")) return;
   if (e.key === "Escape") closeLightbox();
+  else if (e.key === "ArrowLeft") lbNav(-1);
+  else if (e.key === "ArrowRight") lbNav(1);
 });
 
 /* ===== ReactBits "Count Up" — the followers number ticks up ===== */
@@ -979,8 +1372,6 @@ function revealInView() {
 let _revealTimer = null;
 function enhance() {
   document.documentElement.classList.add("js-reveal");
-  initRBParticles();
-  initRBPillNav();
   revealInView();
   if (_revealTimer) clearInterval(_revealTimer);
   _revealTimer = setInterval(() => {
@@ -988,7 +1379,6 @@ function enhance() {
   }, 200);
   // safety net so nothing can ever stay hidden
   setTimeout(() => document.querySelectorAll(".reveal").forEach(el => el.classList.add("in")), 2600);
-  if (window.initRBPixel) initRBPixel();
 }
 
 // Global listeners (attached once).

@@ -2,57 +2,63 @@
    The Murkland Times — Apple News-inspired styling
    ============================================================ */
 
-/* The paper's nameplate font (chunky display) — bundled locally */
-@font-face {
-  font-family: "Bowlby One";
-  src: url("bowlby-one.woff2") format("woff2");
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-}
+/* Fonts — bundled locally. Playfair Display = the broadsheet serif; Bowlby One kept for legacy. */
+@font-face { font-family: "Bowlby One"; src: url("assets/fonts/bowlby-one.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Playfair Display"; src: url("assets/fonts/playfair-400.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Playfair Display"; src: url("assets/fonts/playfair-800.woff2") format("woff2"); font-weight: 700 900; font-style: normal; font-display: swap; }
+@font-face { font-family: "Playfair Display"; src: url("assets/fonts/playfair-italic.woff2") format("woff2"); font-weight: 400; font-style: italic; font-display: swap; }
 
 :root {
-  --bg:        #ffffff;
-  --bg-soft:   #f5f5f7;
-  --ink:       #1d1d1f;
-  --ink-2:     #6e6e73;
-  --ink-3:     #86868b;
-  --hair:      #e3e3e6;
-  --hair-2:    #d2d2d7;
-  --news-red:  #f8324e;   /* Apple News signature red */
-  --swamp:     #1f9d57;   /* publication brand green */
-  --radius:    16px;
-  --radius-sm: 12px;
-  --sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text",
-          "Helvetica Neue", Helvetica, Arial, sans-serif;
-  --serif: "New York", ui-serif, Georgia, "Times New Roman", "Times", serif;
-  --display: "Bowlby One", "Arial Black", var(--sans);
-  --shadow: 0 1px 3px rgba(0,0,0,.06), 0 8px 28px rgba(0,0,0,.06);
-  --maxw: 1040px;
+  /* Broadsheet palette — ink on cream paper, deep-green accent */
+  --bg:        #f4f1e8;   /* cream paper */
+  --bg-soft:   #ece6d7;   /* deeper paper panel */
+  --ink:       #1b1811;   /* warm near-black ink */
+  --ink-2:     #574f3d;   /* muted ink */
+  --ink-3:     #8c846d;   /* faded ink */
+  --hair:      #d8d0bd;   /* hairline on paper */
+  --hair-2:    #bcb298;
+  --rule:      #1b1811;   /* heavy rule = ink */
+  --news-red:  #14663a;   /* brand mark = deep green */
+  --swamp:     #1c8a4a;   /* accent green */
+  --radius:    5px;
+  --radius-sm: 3px;
+  --sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
+  --head:  "Playfair Display", ui-serif, Georgia, "Times New Roman", serif;
+  --body:  Georgia, "New York", "Times New Roman", "Times", serif;
+  --serif: var(--body);     /* default serif = readable body */
+  --display: var(--head);   /* nameplate + headlines = Playfair */
+  --shadow: 0 1px 2px rgba(20,18,12,.05), 0 12px 30px rgba(20,18,12,.10);
+  --maxw: 1080px;
 }
 
 /* Dark palette — applied when the OS prefers dark AND the user hasn't
    made an explicit choice, OR whenever the user explicitly picks dark. */
 :root[data-theme="dark"] {
-  --bg:      #000000;
-  --bg-soft: #1c1c1e;
-  --ink:     #f5f5f7;
-  --ink-2:   #aeaeb2;
-  --ink-3:   #8e8e93;
-  --hair:    #2a2a2c;
-  --hair-2:  #38383a;
-  --shadow:  0 1px 3px rgba(0,0,0,.5), 0 8px 28px rgba(0,0,0,.45);
+  --bg:      #14120c;   /* dark warm paper */
+  --bg-soft: #1e1b13;
+  --ink:     #ece6d6;   /* cream ink */
+  --ink-2:   #a89e86;
+  --ink-3:   #7c7461;
+  --hair:    #322d20;
+  --hair-2:  #453f2e;
+  --rule:    #ece6d6;
+  --news-red: #34b06a;  /* brand green reads brighter on dark */
+  --swamp:   #38c078;
+  --shadow:  0 1px 3px rgba(0,0,0,.6), 0 12px 30px rgba(0,0,0,.5);
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme]) {
-    --bg:      #000000;
-    --bg-soft: #1c1c1e;
-    --ink:     #f5f5f7;
-    --ink-2:   #aeaeb2;
-    --ink-3:   #8e8e93;
-    --hair:    #2a2a2c;
-    --hair-2:  #38383a;
-    --shadow:  0 1px 3px rgba(0,0,0,.5), 0 8px 28px rgba(0,0,0,.45);
+    --bg:      #14120c;
+    --bg-soft: #1e1b13;
+    --ink:     #ece6d6;
+    --ink-2:   #a89e86;
+    --ink-3:   #7c7461;
+    --hair:    #322d20;
+    --hair-2:  #453f2e;
+    --rule:    #ece6d6;
+    --news-red: #34b06a;
+    --swamp:   #38c078;
+    --shadow:  0 1px 3px rgba(0,0,0,.6), 0 12px 30px rgba(0,0,0,.5);
   }
 }
 
@@ -763,3 +769,264 @@ a.sponsor:hover { transform: translateY(-2px); border-color: color-mix(in srgb, 
   flex: none; height: 42px; width: auto; max-width: 86px;
   object-fit: contain; object-position: left center;
 }
+
+/* ============================================================
+   Liquid glass — translucent frosted surfaces with a light edge
+   ============================================================ */
+:root {
+  --glass-bg:     rgba(255, 255, 255, .58);
+  --glass-edge:   rgba(0, 0, 0, .07);
+  --glass-hi:     rgba(255, 255, 255, .75);   /* top specular highlight */
+  --glass-blur:   blur(22px) saturate(180%);
+  --glass-shadow: 0 8px 28px rgba(0, 0, 0, .10);
+}
+:root[data-theme="dark"] {
+  --glass-bg:     rgba(30, 30, 33, .55);
+  --glass-edge:   rgba(255, 255, 255, .10);
+  --glass-hi:     rgba(255, 255, 255, .16);
+  --glass-shadow: 0 8px 28px rgba(0, 0, 0, .5);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    --glass-bg:     rgba(30, 30, 33, .55);
+    --glass-edge:   rgba(255, 255, 255, .10);
+    --glass-hi:     rgba(255, 255, 255, .16);
+    --glass-shadow: 0 8px 28px rgba(0, 0, 0, .5);
+  }
+}
+
+/* Bars (edge-to-edge): glass with a bright top edge + hairline bottom */
+.topbar, .ticker, .reader-bar {
+  background: var(--glass-bg) !important;
+  -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur);
+  border-bottom: 1px solid var(--glass-edge);
+  box-shadow: inset 0 1px 0 var(--glass-hi);
+}
+
+/* Pills & control buttons: frosted glass capsules */
+.theme-toggle, .search-btn, .older-btn, .paper-act, .pv-btn {
+  background: var(--glass-bg) !important;
+  -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-edge);
+  box-shadow: inset 0 1px 0 var(--glass-hi), var(--glass-shadow);
+}
+.theme-toggle:hover, .search-btn:hover, .older-btn:hover, .paper-act:hover, .pv-btn:hover {
+  background: color-mix(in srgb, var(--glass-bg) 80%, var(--ink) 6%) !important;
+}
+
+/* Sponsor cards: glass tiles */
+.sponsor {
+  background: var(--glass-bg);
+  -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-edge);
+  box-shadow: inset 0 1px 0 var(--glass-hi), var(--glass-shadow);
+}
+.sponsor-cta { background: transparent; box-shadow: none; }
+
+/* Paper covers: a crisp glass edge for cohesion */
+.paper-cover { box-shadow: inset 0 1px 0 var(--glass-hi), var(--shadow); }
+
+/* Lightbox: stronger frosted scrim + the controls as a floating glass bar */
+.lightbox-scrim {
+  background: rgba(6, 8, 10, .55);
+  -webkit-backdrop-filter: blur(16px) saturate(150%); backdrop-filter: blur(16px) saturate(150%);
+}
+.lightbox-bar {
+  background: var(--glass-bg);
+  -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-edge);
+  box-shadow: inset 0 1px 0 var(--glass-hi), var(--glass-shadow);
+  padding: 6px; border-radius: 980px;
+}
+.lightbox-bar .pv-btn { box-shadow: none; border: 0; }
+.lightbox-bar .pv-x { background: transparent !important; }
+
+/* Keep the primary actions solidly tinted (clear CTAs) over the glass */
+.pv-download {
+  background: var(--swamp) !important; color: #fff; border-color: transparent;
+  box-shadow: var(--glass-shadow);
+  -webkit-backdrop-filter: none; backdrop-filter: none;
+}
+.pv-download:hover { background: var(--swamp) !important; filter: brightness(1.07); }
+
+/* ============================================================
+   Better article (report) UI
+   ============================================================ */
+.report-head {
+  text-align: center; margin: 6px 0 34px;
+  padding-bottom: 24px; border-bottom: 3px double var(--hair-2);
+}
+.report-head .art-kicker { color: var(--ink-3); margin: 0 0 10px; }
+.report-mast {
+  font-family: var(--display); font-weight: 400;
+  font-size: clamp(30px, 5vw, 50px); line-height: 1.04;
+  letter-spacing: .005em; margin: 0;
+}
+.report-meta { margin: 12px 0 0; font-size: 13px; color: var(--ink-3); letter-spacing: .01em; }
+.report-head .paper-act { margin-top: 20px; }
+
+/* Section break ornament (replaces the plain rule between stories) */
+.story-sep {
+  border: 0; height: auto; margin: 44px 0;
+  display: flex; align-items: center; justify-content: center; gap: 9px;
+}
+.story-sep::before, .story-sep::after {
+  content: ""; height: 1px; flex: 0 1 110px; background: var(--hair);
+}
+.story-sep i { width: 5px; height: 5px; background: var(--swamp); border-radius: 1px; transform: rotate(45deg); }
+
+/* Drop cap only on the lead story (cleaner with multiple stories) */
+.story-block:not(.lead) .art-body p:first-child::first-letter {
+  float: none; font-size: inherit; line-height: inherit; font-weight: inherit; padding: 0;
+}
+
+/* ============================================================
+   Lightbox gallery — prev / next page navigation
+   ============================================================ */
+.lightbox-stage { position: relative; display: flex; align-items: center; justify-content: center; width: 100%; }
+.lb-nav {
+  position: absolute; top: 50%; transform: translateY(-50%); z-index: 2;
+  width: 46px; height: 46px; border-radius: 50%; cursor: pointer; color: #fff;
+  display: grid; place-items: center;
+  background: var(--glass-bg); border: 1px solid var(--glass-edge);
+  -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur);
+  box-shadow: inset 0 1px 0 var(--glass-hi), var(--glass-shadow);
+  transition: transform .12s ease, opacity .15s ease;
+}
+.lb-prev { left: 10px; }
+.lb-next { right: 10px; }
+.lb-nav .ic { width: 22px; height: 22px; }
+.lb-nav:hover:not(:disabled) { transform: translateY(-50%) scale(1.08); }
+.lb-nav:disabled { opacity: .25; cursor: default; }
+.lb-count { align-self: center; font-size: 13px; font-weight: 600; color: var(--ink-2); padding: 0 6px 0 8px; }
+@media (max-width: 540px) { .lb-nav { width: 40px; height: 40px; } .lb-prev { left: 4px; } .lb-next { right: 4px; } }
+
+/* ============================================================
+   BROADSHEET REDESIGN — ink on cream, Playfair serif, rules & small caps
+   (appended last: overrides the earlier Apple-News / glass styling)
+   ============================================================ */
+
+/* ---- Headlines → Playfair Display ---- */
+.story-title, .paper-head, .story h3, .story.lead h2, .row h4,
+.masthead, .report-mast, .foot-mast, .preview-eyebrow {
+  font-family: var(--head);
+}
+.story-title, .paper-head { font-weight: 700; letter-spacing: -.003em; }
+.pull { font-family: var(--head); font-style: italic; font-weight: 400; border-left-color: var(--swamp); }
+.story-block.lead .art-body p:first-child::first-letter { font-family: var(--head); }
+.art-body p { font-family: var(--body); }
+.deck, .story-deck { font-family: var(--body); font-style: italic; color: var(--ink-2); }
+.kicker, .art-kicker { font-family: var(--sans); font-weight: 700; letter-spacing: .09em; text-transform: uppercase; }
+
+/* ---- Top bar → solid cream with a rule ---- */
+.topbar {
+  background: var(--bg) !important; -webkit-backdrop-filter: none; backdrop-filter: none;
+  border-bottom: 1px solid var(--rule); box-shadow: none;
+}
+.news-glyph { border-radius: 4px; }
+.news-word {
+  font-family: var(--head); font-weight: 800; font-variant: small-caps; text-transform: none;
+  font-size: 19px; letter-spacing: .02em;
+}
+.nav-links a {
+  font-family: var(--sans); text-transform: uppercase; letter-spacing: .09em;
+  font-size: 11.5px; font-weight: 600; color: var(--ink-2);
+}
+.nav-links a.active { color: var(--ink); }
+.search-btn, .theme-toggle {
+  background: transparent !important; border: 1px solid var(--hair); color: var(--ink-2);
+  -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: none;
+}
+.search-btn:hover, .theme-toggle:hover { background: var(--bg-soft) !important; color: var(--ink); }
+
+/* ---- Channel masthead (feed) → newspaper nameplate ---- */
+.channel { background: var(--bg); border-bottom: 0; }
+.channel-inner { padding: 34px 22px 26px; }
+.dateline {
+  display: flex; justify-content: space-between; align-items: baseline;
+  font-family: var(--sans); text-transform: uppercase; letter-spacing: .13em;
+  font-size: 11px; font-weight: 600; color: var(--ink-2);
+  padding-bottom: 10px; border-bottom: 1px solid var(--rule);
+}
+.masthead {
+  font-family: var(--head); font-weight: 800; font-variant: small-caps; text-transform: none;
+  font-size: clamp(42px, 9vw, 96px); line-height: .9; letter-spacing: .012em;
+  text-align: center; color: var(--ink);
+  margin: 0; padding: 12px 0 10px; border-bottom: 3px solid var(--rule);
+}
+.tagline {
+  font-family: var(--body); font-style: italic; font-size: 15px; font-weight: 400;
+  color: var(--ink-2); text-align: center; margin: 12px 0 0; letter-spacing: .01em;
+}
+
+/* ---- "LATEST PAPERS" section head ---- */
+.today-label { border-bottom: 1px solid var(--rule); padding-bottom: 12px; }
+.today-label span {
+  font-family: var(--sans); text-transform: uppercase; letter-spacing: .1em;
+  font-size: 15px; font-weight: 700;
+}
+.today-label time { font-family: var(--sans); text-transform: uppercase; letter-spacing: .06em; font-size: 11.5px; }
+
+/* ---- Paper cards → framed scans ---- */
+.paper-cover { border: 1px solid var(--rule); border-radius: 2px; box-shadow: 0 6px 18px rgba(20,18,12,.12); }
+.paper-tag { background: var(--news-red); border-radius: 2px; font-family: var(--sans); letter-spacing: .05em; }
+.paper-label { font-family: var(--sans); text-transform: uppercase; letter-spacing: .07em; font-size: 10.5px; }
+.paper-count { font-family: var(--sans); text-transform: uppercase; letter-spacing: .05em; font-size: 10.5px; }
+
+/* ---- LATEST ticker ---- */
+.ticker {
+  background: var(--bg) !important; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule);
+  -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: none;
+}
+.ticker-label { background: var(--news-red); font-family: var(--sans); letter-spacing: .12em; }
+.ticker-item { font-family: var(--body); }
+.ticker-item b { font-family: var(--sans); text-transform: uppercase; letter-spacing: .05em; font-size: 11px; }
+.ticker-item::before { background: var(--swamp); }
+
+/* ---- Report → broadsheet nameplate + rules ---- */
+.reader-bar {
+  background: var(--bg) !important; border-bottom: 1px solid var(--rule);
+  -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: none;
+}
+.reader-bar .back { font-family: var(--sans); text-transform: uppercase; letter-spacing: .07em; font-size: 12px; }
+.report-head { border-bottom: 3px solid var(--rule); }
+.report-mast {
+  font-family: var(--head); font-weight: 800; font-variant: small-caps; text-transform: none; letter-spacing: .012em;
+}
+.report-meta { font-family: var(--sans); text-transform: uppercase; letter-spacing: .08em; font-size: 11.5px; }
+.report-head .art-kicker { color: var(--ink-2); }
+
+/* ---- Buttons → outlined newspaper style ---- */
+.paper-act, .older-btn, .pv-btn {
+  background: var(--bg) !important; border: 1px solid var(--rule); color: var(--ink);
+  border-radius: 3px; font-family: var(--sans); text-transform: uppercase; letter-spacing: .06em;
+  font-size: 12px; font-weight: 600; box-shadow: none;
+  -webkit-backdrop-filter: none; backdrop-filter: none;
+}
+.paper-act:hover, .older-btn:hover, .pv-btn:hover { background: var(--bg-soft) !important; }
+.pv-download { background: var(--swamp) !important; color: #fff; border-color: transparent; }
+.pv-download:hover { background: var(--swamp) !important; filter: brightness(1.06); }
+
+/* ---- Sponsors → framed tiles ---- */
+.sponsor {
+  background: var(--bg); border: 1px solid var(--hair); border-radius: 3px; box-shadow: none;
+  -webkit-backdrop-filter: none; backdrop-filter: none;
+}
+.sponsor-mono { border-radius: 3px; font-family: var(--head); }
+.sponsors-head h3 { font-family: var(--sans); }
+
+/* ---- Lightbox controls → cream, outlined ---- */
+.lightbox-bar, .lb-nav {
+  background: var(--bg) !important; border: 1px solid var(--rule); color: var(--ink); box-shadow: none;
+  -webkit-backdrop-filter: none; backdrop-filter: none;
+}
+.lb-count { font-family: var(--sans); }
+
+/* ---- Ornaments + footer ---- */
+.story-sep i { background: var(--ink-3); }
+.story-sep::before, .story-sep::after { background: var(--hair-2); }
+.divider { background: var(--rule); }
+.site-footer { background: var(--bg-soft); border-top: 1px solid var(--rule); }
+.foot-mast { font-family: var(--head); font-weight: 800; font-variant: small-caps; text-transform: none; }
+.foot-credits, .foot-trust { font-family: var(--sans); text-transform: uppercase; letter-spacing: .05em; font-size: 11px; }
+.foot-trust { color: var(--swamp); }
